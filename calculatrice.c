@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "op.h"
 
 int main() {
     float a, b, resultat;
@@ -8,7 +9,7 @@ int main() {
     printf("1. Addition (+)\n");
     printf("2. Soustraction (-)\n");
     printf("3. Multiplication (*)\n");
-    printf("4. division (/)\n");
+    printf("4. Division (/)\n");
 
     printf("Choisir une operation : ");
     scanf("%d", &choix);
@@ -20,19 +21,27 @@ int main() {
     scanf("%f", &b);
 
     if (choix == 1) {
-        resultat = a + b;
+        resultat = addition(a, b);
         printf("Resultat = %.2f\n", resultat);
     }
     else if (choix == 2) {
-        resultat = a - b;
+        resultat = soustraction(a, b);
         printf("Resultat = %.2f\n", resultat);
-    }else if (choix == 3) {
-        resultat = a * b;
+    }
+    else if (choix == 3) {
+        resultat = multiplication(a, b);
         printf("Resultat = %.2f\n", resultat);
-    }else if (choix == 4) {
-        resultat = a / b;
-        printf("Resultat = %.2f\n", resultat);
-    }else {
+    }
+    else if (choix == 4) {
+        if (b != 0) {
+            resultat = division(a, b);
+            printf("Resultat = %.2f\n", resultat);
+        }
+        else {
+            printf("Erreur : division par zero !\n");
+        }
+    }
+    else {
         printf("Choix invalide !\n");
     }
 
