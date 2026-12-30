@@ -7,6 +7,8 @@ int main() {
     printf("===== CALCULATRICE =====\n");
     printf("1. Addition (+)\n");
     printf("2. Soustraction (-)\n");
+    printf("3. Multiplication (*)\n");
+    printf("4. division (/)\n");
 
     printf("Choisir une operation : ");
     scanf("%d", &choix);
@@ -24,8 +26,13 @@ int main() {
     else if (choix == 2) {
         resultat = a - b;
         printf("Resultat = %.2f\n", resultat);
-    }
-    else {
+    }else if (choix == 3) {
+        resultat = a * b;
+        printf("Resultat = %.2f\n", resultat);
+    }else if (choix == 4) {
+        resultat = a / b;
+        printf("Resultat = %.2f\n", resultat);
+    }else {
         printf("Choix invalide !\n");
     }
 
